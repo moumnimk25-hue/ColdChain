@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Configuration des notifications • ColdChain{% endblock %}
+{% block crumb %}Notifications{% endblock %}
+{% block styles %}
+  <link rel="stylesheet" href="{% static 'css/alertes.css' %}?v=6">
+{% endblock %}
+{% block content %}
+<div class="reglages cc-alertes">
+  <header class="heading">
+    <div>
+      <h1>Configuration des notifications</h1>
+      <p>Un incident s’ouvre lorsque la température passe
+        sous <strong>{{ min_temp|floatformat:"-1" }} °C</strong> ou dépasse
+        <strong>{{ max_temp|floatformat:"-1" }} °C</strong>.</p>
+    </div>
+    <a href="{% url 'dashboard' %}" class="btn outline">Tableau de bord →</a>
+  </header>
+
+  <div aria-live="polite" aria-atomic="true">
+    {% for message in messages %}
+      <p class="retour {{ message.tags }}" role="status">{{ message }}</p>
+    {% endfor %}
+  </div>
+
+  <div class="canaux">
+    <article class="canal" aria-labelledby="titre-gmail">
+      <header>
+        <span class="sym gmail" aria-hidden="true">✉</span>
+        <h2 id="titre-gmail">Gmail</h2>
+        <span class="etat {% if gmail_actif %}on{% endif %}">{% if gmail_actif %}Activé{% elif gmail_pret %}En pause{% else %}À compléter{% endif %}</span>
+      </header>
+      <p>Les alertes sont envoyées par e-mail aux destinataires enregistrés.</p>
+      <form method="post" class="essai">
+        {% csrf_token %}
+        <button type="submit" class="btn primary" name="action" value="gmail" {% if not gmail_pret %}disabled{% endif %}>Tester Gmail</button>
+      </form>
+      <details class="editer"{% if not gmail_pret %} open{% endif %}>
+        <summary><span>{% if gmail_pret %}Modifier les réglages{% else %}Configurer Gmail{% endif %}</span></summary>
+        <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <input type="hidden" name="canal" value="gmail">
+        <input type="hidden" name="action" value="sauver">
+        <label>Adresse d’expédition
+          <input type="email" name="expediteur" autocomplete="off" placeholder="{% if gmail_pret %}Adresse enregistrée{% else %}Adresse Gmail{% endif %}" {% if not gmail_pret %}required{% endif %}>
+        </label>
+        <label>Mot de passe d’application
+          <input type="password" name="mot_gmail" autocomplete="new-password" placeholder="{% if gmail_pret %}Mot de passe enregistré{% else %}Mot de passe d’application Google{% endif %}" {% if not gmail_pret %}required{% endif %}>
+        </label>
+        <label>Destinataires
+          <input type="text" name="destinataires" autocomplete="off" placeholder="{% if gmail_pret %}Destinataire enregistré{% else %}Adresses séparées par une virgule{% endif %}" {% if not gmail_pret %}required{% endif %}>
+        </label>
+        <div class="valider"><label><input name="actif" type="checkbox" value="1" {% if gmail_actif or not gmail_pret %}checked{% endif %}> Activer les alertes Gmail</label>
+        <button class="btn primary" type="submit">Enregistrer</button></div>
+      </form>
+      </details>
+    </article>
+    <article class="canal" aria-labelledby="titre-telegram">
+      <header>
+        <span class="sym telegram" aria-hidden="true">➤</span>
+        <h2 id="titre-telegram">Telegram</h2>
+        <span class="etat {% if telegram_actif %}on{% endif %}">{% if telegram_actif %}Activé{% elif telegram_pret %}En pause{% else %}À compléter{% endif %}</span>
+      </header>
+      <p>Le bot envoie les alertes dans la conversation Telegram configurée.</p>
+      <form method="post" class="essai">
+        {% csrf_token %}
+        <button type="submit" class="btn primary" name="action" value="telegram" {% if not telegram_pret %}disabled{% endif %}>Tester Telegram</button>
+      </form>
+      <details class="editer"{% if not telegram_pret %} open{% endif %}>
+        <summary><span>{% if telegram_pret %}Modifier les réglages{% else %}Configurer Telegram{% endif %}</span></summary>
+        <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <input type="hidden" name="canal" value="telegram">
+        <input type="hidden" name="action" value="sauver">
+        <label>Jeton du bot
+          <input type="password" name="jeton" autocomplete="new-password" placeholder="{% if telegram_pret %}Jeton enregistré{% else %}Jeton Telegram{% endif %}" {% if not telegram_pret %}required{% endif %}>
+        </label>
+        <label>Identifiant de discussion (Chat ID)
+          <input type="text" name="discussion" autocomplete="off" placeholder="{% if telegram_pret %}Discussion enregistrée{% else %}Identifiant de la conversation{% endif %}" {% if not telegram_pret %}required{% endif %}>
+        </label>
+        <div class="valider"><label><input name="actif" type="checkbox" value="1" {% if telegram_actif or not telegram_pret %}checked{% endif %}> Activer les alertes Telegram</label>
+        <button class="btn primary" type="submit">Enregistrer</button></div>
+      </form>
+      </details>
+    </article>
+  </div>
+  <div class="precision">
+    <p>Un test envoie un message réel sans créer d’incident, même si le canal est en pause.</p>
+    <p>Les alertes sont envoyées une seule fois par incident, sur les canaux actifs.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script defer src="{% static 'js/alertes.js' %}?v=6"></script>{% endblock %}

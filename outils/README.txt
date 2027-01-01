@@ -1,0 +1,1 @@
+Mode manuel uniquement. Pour une installation Windows standard, double-cliquer simplement sur DEMARRER.bat dans le dossier parent. Ne pas cumuler les lanceurs. Le mode manuel suppose un compte administrateur deja cree.

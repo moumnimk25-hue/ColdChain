@@ -1,0 +1,41 @@
+﻿ColdChain Monitor | Windows
+
+1. Extraire tout dans un nouveau dossier.
+2. Double-cliquer sur DEMARRER.bat. Garder sa fenêtre ouverte.
+
+La première connexion est automatique. Le mot de passe du compte admin est
+affiché une seule fois dans la fenêtre de démarrage. Conservez-le en privé.
+Gmail et Telegram sont préconfigurés : aucune saisie et aucun import à faire.
+
+Cette archive contient un fichier .env privé. Ne pas transmettre ni publier le ZIP.
+
+Démarrage
+---------
+Fermez l’ancienne version de ColdChain si elle est encore ouverte. Le lanceur
+utilise le port 8000. Python (3.12 ou 3.13 conseillé), pip et Internet sont
+nécessaires pour installer les bibliothèques au premier démarrage.
+La base SQLite et les migrations sont incluses. L’archive part d’une base
+initialisée sans historique ni comptes personnels. Les prochains démarrages
+dans le même dossier conservent les données et les mots de passe.
+Si le navigateur ne s’ouvre pas : http://127.0.0.1:8000/
+Le compte admin accède aux notifications. Les trois profils de démonstration
+sont générés localement au premier démarrage. Leur accès reste inchangé.
+Si le mot de passe admin est oublié, utiliser MOT_DE_PASSE_OUBLIE.bat.
+
+Acquisition
+-----------
+Le lanceur démarre le serveur Django et un seul abonné MQTT.
+Mosquitto et la carte ESP8266 restent les éléments externes du montage.
+L’interface fonctionne même si le broker n’est pas encore disponible.
+L’abonné se reconnecte automatiquement. Pour des mesures réelles, le broker
+et la carte doivent fonctionner sur le réseau du montage.
+
+Notifications
+-------------
+La page Notifications indique les canaux activés. Le statut ne garantit pas
+la livraison. Chaque bouton de test envoie un vrai message au canal concerné.
+Un nouvel incident déclenche une alerte par canal actif ; l’ouverture de la
+page n’envoie pas de message. Les changements volontaires via le formulaire
+sont conservés à part sur ce PC. Le fichier .env fourni reste intact.
+Les identifiants sont sensibles. Ne partagez pas la console, le ZIP privé, les
+fichiers de configuration ou les sauvegardes.

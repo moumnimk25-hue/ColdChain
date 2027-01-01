@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouverture • ColdChain</title><link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body class="login-page"><main class="login-card"><h1>ColdChain</h1>
+<p id="etat">Ouverture de la première session…</p>
+<form id="activer" method="post">{% csrf_token %}<input name="invitation" type="hidden" value=""></form>
+<a href="{% url 'login' %}" class="text-link">Accéder à la connexion</a>
+</main><script>
+const cle = window.location.hash.slice(1);
+history.replaceState(null, '', location.pathname);
+if(cle){
+ const form = document.getElementById('activer');
+ form.elements.invitation.value = cle; form.submit();
+} else {document.getElementById('etat').textContent = 'Utilise les identifiants indiqués lors du premier lancement.';}
+</script></body></html>

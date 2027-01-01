@@ -1,0 +1,10 @@
+﻿ColdChain Monitor | Windows
+
+1. Extraire tout dans un nouveau dossier.
+2. Double-cliquer sur DEMARRER.bat. Garder sa fenêtre ouverte.
+
+La première connexion est automatique. Le mot de passe du compte admin est
+affiché une seule fois dans la fenêtre de démarrage. Conservez-le en privé.
+Gmail et Telegram sont préconfigurés : aucune saisie et aucun import à faire.
+
+Cette archive contient un fichier .env privé. Ne pas transmettre ni publier le ZIP.

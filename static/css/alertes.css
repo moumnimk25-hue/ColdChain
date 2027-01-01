@@ -1,0 +1,50 @@
+/* Réglages des notifications. Les autres écrans conservent app.css. */
+.cc-alertes {margin: 0 auto; max-width: 1080px;}
+.cc-alertes .heading {margin: 6px 0 26px;}
+.cc-alertes .heading h1 {margin: 0 0 10px; letter-spacing: -.8px;}
+.cc-alertes .heading p {font-size: 14px; max-width: 70ch; color: #526781;}
+.cc-alertes .heading strong {color: #213c5d; white-space: nowrap;}
+.cc-alertes .heading a {display: inline-flex; align-items: center;}
+.cc-alertes .canaux {align-items: start; gap: 22px;}
+.cc-alertes .canal {min-width: 0; gap: 0; padding: 25px 26px 0; border-radius: 15px; box-shadow: 0 3px 12px #14305e06;}
+.cc-alertes .canal header {gap: 13px;}
+.cc-alertes .canal h2 {font-size: 20px; letter-spacing: -.55px;}
+.cc-alertes .canal .sym {height: 44px; width: 44px; border-radius: 13px; font-family: 'Segoe UI Symbol',sans-serif;}
+.cc-alertes .sym.telegram {font-size: 22px; color: #087bb5;}
+.cc-alertes .canal > p {min-height: 44px; margin: 18px 0 20px; max-width: 48ch; line-height: 1.55; font-size: 14px;}
+.cc-alertes .etat {display: inline-flex; align-items: center; gap: 7px; font-size: 12px; padding: 5px 11px;}
+.cc-alertes .etat::before {content: ''; background: currentColor; width: 6px; height: 6px; border-radius: 50%;}
+.cc-alertes .etat.on::before {background: #0c9564;}
+.cc-alertes .essai {border: 0; padding: 0 0 20px;}
+.cc-alertes .btn {font-weight: 650; font-size: 13px; line-height: 1.5; padding: 11px 16px;}
+.cc-alertes .btn.primary {background: #245fca; color: white; border-color: #245fca;}
+.cc-alertes .essai button:disabled {background: #edf2f8; border-color: #e2e9f0; color: #60738a; opacity: 1; cursor: not-allowed;}
+.cc-alertes .essai button[aria-busy=true] {cursor: progress;}
+.cc-alertes .editer {border-top: 1px solid #e3ebf4;}
+.cc-alertes summary {display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 0 19px; color: #2a496b; font-weight: 650; font-size: 13px; cursor: pointer; list-style: none;}
+.cc-alertes summary::-webkit-details-marker {display: none;}
+.cc-alertes summary::after {content: ''; width: 7px; height: 7px; flex-shrink: 0; margin: -3px 5px 0 0; border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor; transform: rotate(45deg);}
+.cc-alertes details[open] summary::after {transform: rotate(225deg); margin-top: 4px;}
+.cc-alertes summary:hover {color: #175fc5;}
+.cc-alertes :is(summary,button,a):focus-visible {outline: 3px solid #305d9c; outline-offset: 3px; border-radius: 6px;}
+.cc-alertes .editer form {padding: 2px 0 22px;}
+.cc-alertes .editer form input:not([type=checkbox]) {font-size: 14px;}
+.cc-alertes .precision {margin: 22px 0 0;}
+.cc-alertes .precision p {font-size: 13px; margin: 2px 0; color: #546a83;}
+@media (max-width: 1160px) {
+  .cc-alertes .heading {flex-direction: column; align-items: flex-start; gap: 12px;}
+  .cc-alertes .canal {padding: 19px 19px 0;}
+}
+@media (max-width: 1000px) {
+  .cc-alertes .canaux {grid-template-columns: minmax(0,1fr); gap: 16px;}
+  .cc-alertes .canal > p {min-height: 0; max-width: none; margin: 14px 0 16px;}
+}
+@media (max-width: 550px) {
+  .cc-alertes .canal {padding: 17px 16px 0;}
+  .cc-alertes .canal header {gap: 9px;}
+  .cc-alertes .canal .sym {width: 34px; height: 34px; font-size: 19px;}
+  .cc-alertes .canal h2 {font-size: 18px;}
+  .cc-alertes .etat {font-size: 11px; padding: 5px 9px;}
+  .cc-alertes .heading h1 {font-size: 25px;}
+  .cc-alertes .editer form input:not([type=checkbox]) {font-size: 16px;}
+}
